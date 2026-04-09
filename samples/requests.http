@@ -1,0 +1,35 @@
+### Service health
+GET http://localhost:8000/health
+
+### Version metadata
+GET http://localhost:8000/version
+
+### List models
+GET http://localhost:8000/models
+
+### Predict with the default v1 contract
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "model_id": "echo-v1",
+  "input_text": "deployment playground",
+  "options": {
+    "transform": "reverse"
+  }
+}
+
+### Predict with the v2 contract
+POST http://localhost:8000/api/v2/predict
+Content-Type: application/json
+
+{
+  "model_id": "sentiment-keyword-v1",
+  "input_text": "This service feels fast and reliable."
+}
+
+### Read structured metrics
+GET http://localhost:8000/metrics
+
+### Inspect recent request history
+GET http://localhost:8000/recent-requests?limit=5
